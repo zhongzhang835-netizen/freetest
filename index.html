@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>诸天万界 · 凡人修仙传赛季</title>
+  <meta name="description" content="赛季制放置修仙游戏 —— 在《凡人修仙传》的世界里修炼、收集、突破、飞升。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶栏：境界 + 货币 -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>诸天万界</h1>
+          <span class="season">S1 · 凡人修仙传</span>
+        </div>
+        <div class="realm-chip">
+          <span class="label">当前境界</span>
+          <span class="val" id="hud-realm">炼气期一层</span>
+        </div>
+        <div class="currencies">
+          <div class="cur stone"><span class="ico">💎</span><span class="val" id="hud-stone">0</span><span class="name">灵石</span></div>
+          <div class="cur origin"><span class="ico">🔮</span><span class="val" id="hud-origin">0</span><span class="name">本源</span></div>
+          <div class="cur chip"><span class="ico">⭐</span><span class="val" id="hud-chip">0</span><span class="name">星筹</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 导航 -->
+    <nav class="tabs" id="tabs">
+      <div class="tab active" data-tab="cultivation">⚡ 修炼</div>
+      <div class="tab" data-tab="collection">📜 机缘</div>
+      <div class="tab" data-tab="gacha">🎴 盲盒</div>
+      <div class="tab" data-tab="battle">⚔️ 试炼</div>
+      <div class="tab" data-tab="events">🗺️ 奇遇<span class="badge" id="badge-events" style="display:none">0</span></div>
+      <div class="tab" data-tab="starchip">⭐ 星筹</div>
+      <div class="tab" data-tab="season">🌌 赛季</div>
+    </nav>
+
+    <!-- 主体（由 ui.js 渲染） -->
+    <main class="view" id="view"></main>
+
+    <div class="footer-note">
+      诸天万界 · 首赛季《凡人修仙传》 ｜ 纯前端放置修仙 · 无后端 · 数据本地存档<br/>
+      星筹无法充值获取，所有概率与公式公开可验证。
+    </div>
+  </div>
+
+  <!-- Toast 与 Modal 容器 -->
+  <div id="toasts"></div>
+  <div id="modal-root"><div class="modal-bg" data-action="closeModal"></div><div id="modal-host"></div></div>
+
+  <!-- 脚本按依赖顺序加载（普通 script，无构建，file:// 可直接运行） -->
+  <script src="js/data.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/collection.js"></script>
+  <script src="js/cultivation.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/narrative.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
