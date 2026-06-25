@@ -1,0 +1,15 @@
+{
+  "name": "zhutian-wanjie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "诸天万界 · 首赛季《凡人修仙传》—— 纯前端赛季制放置修仙游戏",
+  "scripts": {
+    "serve": "python3 -m http.server 8123",
+    "test:sim": "node test/sim.js",
+    "test:dom": "node test/dom.js",
+    "test": "node test/sim.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
