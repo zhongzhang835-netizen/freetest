@@ -1,0 +1,263 @@
+/* ============================================================
+   西游界·游戏平台 样式表
+   设计基调：深色水墨 + 金色点缀，贴合《西游记》仙侠氛围
+   ============================================================ */
+
+:root {
+  --bg: #12141c;            /* 页面底色 */
+  --bg-card: #1c202c;       /* 卡片底色 */
+  --bg-panel: #181c27;      /* 面板底色 */
+  --border: #2c3245;        /* 边框色 */
+  --text: #e8e6df;          /* 主文字 */
+  --muted: #8a8f9f;         /* 次要文字 */
+  --gold: #e6b84c;          /* 金色主题色（本源/重点） */
+  --jade: #5fbf9f;          /* 玉绿（成功/可用） */
+  --star: #8f7bff;          /* 星紫（星筹） */
+  --red: #d96a5f;           /* 警示红 */
+  /* 稀有度颜色 */
+  --r-common: #9aa3b2;
+  --r-rare: #5da9e9;
+  --r-epic: #b07be0;
+  --r-legend: #e6b84c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .15s;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold); }
+.btn.primary { background: linear-gradient(135deg, #c99b35, #e6b84c); color: #1a1508; border: none; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+input[type=text], input[type=number] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+input:focus { border-color: var(--gold); }
+
+/* ---------- 登录层 ---------- */
+#login-layer {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, #232a3d 0%, #12141c 70%);
+}
+.login-card {
+  text-align: center;
+  padding: 48px 56px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 420px;
+}
+.login-card h1 { font-size: 42px; letter-spacing: 12px; color: var(--gold); margin-bottom: 6px; }
+.login-sub { color: var(--muted); margin-bottom: 18px; letter-spacing: 2px; }
+.login-desc { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+.login-card input { width: 100%; margin-bottom: 14px; text-align: center; }
+.login-card .btn { width: 100%; }
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 8px;
+}
+.tb-name { font-weight: 700; font-size: 17px; margin-right: 12px; }
+.tb-realm { color: var(--jade); font-size: 14px; }
+.top-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.currency { font-size: 13px; color: var(--muted); }
+.currency b { font-size: 16px; margin-left: 4px; }
+.currency.origin b { color: var(--gold); }
+.currency.stardust b { color: var(--star); }
+.currency.score b { color: var(--jade); }
+
+/* ---------- 标签导航 ---------- */
+#tabs {
+  display: flex; gap: 4px;
+  padding: 10px 24px 0;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  background: none; border: none; color: var(--muted);
+  padding: 10px 22px; font-size: 15px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+
+main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.page-head h2 { color: var(--gold); margin-bottom: 4px; }
+.page-head { margin-bottom: 18px; }
+.section-title { margin: 22px 0 12px; }
+
+/* ---------- 卡片网格 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.card h4 { margin-bottom: 6px; font-size: 15px; }
+.card .desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+
+/* 秘境卡片 */
+.dungeon-card .stats { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.7; }
+.dungeon-card .bonus { color: var(--gold); }
+.dungeon-card a { color: var(--r-rare); font-size: 12px; text-decoration: none; }
+.dungeon-card .cd { color: var(--red); font-size: 12px; margin-top: 6px; }
+
+/* ---------- 面板 ---------- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.panel h3 { margin-bottom: 12px; color: var(--gold); font-size: 16px; }
+.growth-wrap, .season-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .growth-wrap, .season-wrap { grid-template-columns: 1fr; } }
+
+/* 角色面板 */
+.character-panel p { margin-bottom: 10px; font-size: 14px; line-height: 1.7; }
+.label {
+  display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  margin-right: 8px; vertical-align: middle;
+}
+.label.goal { background: rgba(95,191,159,.15); color: var(--jade); }
+.label.weak { background: rgba(217,106,95,.15); color: var(--red); }
+blockquote {
+  margin-top: 14px; padding: 12px 16px;
+  background: rgba(230,184,76,.07);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px; line-height: 1.8; color: #d8cfae;
+}
+
+/* 加点面板 */
+.realm-display { font-size: 22px; color: var(--jade); margin-bottom: 10px; font-weight: 600; }
+.progress-bar {
+  height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 14px;
+}
+.progress-fill { height: 100%; background: linear-gradient(90deg, #5fbf9f, #8ee0c3); transition: width .3s; }
+.allocate-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.allocate-row input { width: 130px; }
+.realm-ladder { display: flex; flex-wrap: wrap; gap: 6px; }
+.realm-step {
+  font-size: 12px; padding: 3px 10px; border-radius: 12px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.realm-step.passed { border-color: var(--jade); color: var(--jade); }
+.realm-step.current { border-color: var(--gold); color: var(--gold); font-weight: 600; }
+
+/* ---------- 盲盒 ---------- */
+.gacha-btns { display: flex; gap: 10px; margin: 12px 0; }
+.gacha-result { display: flex; flex-wrap: wrap; gap: 8px; }
+.gacha-item {
+  padding: 8px 14px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  animation: pop .3s ease;
+}
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.gacha-item .new-mark { color: var(--jade); font-size: 11px; margin-left: 4px; }
+.gacha-item .refund-mark { color: var(--muted); font-size: 11px; margin-left: 4px; }
+
+/* 稀有度颜色 */
+.rarity-普通 { color: var(--r-common); border-color: var(--r-common) !important; }
+.rarity-稀有 { color: var(--r-rare); border-color: var(--r-rare) !important; }
+.rarity-史诗 { color: var(--r-epic); border-color: var(--r-epic) !important; }
+.rarity-传说 { color: var(--r-legend); border-color: var(--r-legend) !important; }
+
+/* 图鉴 */
+.sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.sub-tab {
+  font-size: 13px; padding: 5px 14px; border-radius: 16px;
+  border: 1px solid var(--border); background: none; color: var(--muted); cursor: pointer;
+}
+.sub-tab.active { border-color: var(--gold); color: var(--gold); }
+.collect-card { position: relative; }
+.collect-card.not-owned { opacity: .38; filter: grayscale(.7); }
+.collect-card .type-tag {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 11px; color: var(--muted);
+}
+.collect-card .count { font-size: 12px; color: var(--jade); }
+
+/* ---------- 事件 ---------- */
+.event-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.event-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px;
+}
+.event-card.done { border-color: var(--jade); }
+.event-card.available { border-color: var(--gold); }
+.event-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.event-head h4 { font-size: 16px; }
+.status-tag { font-size: 12px; padding: 2px 10px; border-radius: 10px; }
+.status-done { background: rgba(95,191,159,.15); color: var(--jade); }
+.status-available { background: rgba(230,184,76,.18); color: var(--gold); }
+.status-locked { background: rgba(138,143,159,.12); color: var(--muted); }
+.event-card .lore { font-size: 12px; color: #a89a72; margin: 6px 0; font-style: italic; }
+.req-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.req {
+  font-size: 12px; padding: 2px 10px; border-radius: 10px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.req.ok { border-color: var(--jade); color: var(--jade); }
+.req.no { border-color: var(--red); color: var(--red); }
+
+/* ---------- 表格 ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.table th, .table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { color: var(--muted); font-weight: 500; }
+.table tr:first-child td { color: var(--gold); }
+
+.finale-result { margin-top: 10px; font-size: 14px; color: var(--star); line-height: 1.8; }
+hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+/* ---------- 消息提示条 ---------- */
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+  background: #2a2f42; border: 1px solid var(--gold);
+  color: var(--text); padding: 12px 26px; border-radius: 10px;
+  font-size: 14px; z-index: 99; max-width: 80vw;
+  box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  animation: pop .25s ease;
+}
+.toast.error { border-color: var(--red); color: #f0b6af; }

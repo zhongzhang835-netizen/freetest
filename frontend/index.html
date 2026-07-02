@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西游界·游戏平台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ===== 登录层：输入名字进入游戏 ===== -->
+<div id="login-layer">
+  <div class="login-card">
+    <h1>西游界</h1>
+    <p class="login-sub">第一赛季 · 《西游记》界域</p>
+    <p class="login-desc">扮演孙悟空，从灵石出世修行至斗战胜佛。<br>结算秘境获取本源，加点成长，开盒收集，推进事件，冲击排行榜。</p>
+    <input id="login-name" type="text" placeholder="输入你的名字" maxlength="16">
+    <button id="login-btn" class="btn primary">进入界域</button>
+  </div>
+</div>
+
+<!-- ===== 游戏主界面 ===== -->
+<div id="game-layer" class="hidden">
+
+  <!-- 顶部状态栏：名字、境界、货币 -->
+  <header id="topbar">
+    <div class="top-left">
+      <span id="tb-name" class="tb-name"></span>
+      <span id="tb-realm" class="tb-realm"></span>
+    </div>
+    <div class="top-right">
+      <span class="currency origin">本源 <b id="tb-origin">0</b></span>
+      <span class="currency stardust">星筹 <b id="tb-stardust">0</b></span>
+      <span class="currency score">赛季积分 <b id="tb-score">0</b></span>
+      <button id="logout-btn" class="btn small ghost">换人</button>
+    </div>
+  </header>
+
+  <!-- 标签导航 -->
+  <nav id="tabs">
+    <button class="tab active" data-tab="realm">界域</button>
+    <button class="tab" data-tab="growth">成长</button>
+    <button class="tab" data-tab="collection">收集</button>
+    <button class="tab" data-tab="events">事件</button>
+    <button class="tab" data-tab="season">赛季</button>
+  </nav>
+
+  <main>
+    <!-- ===== 界域页：秘境列表与结算 ===== -->
+    <section id="page-realm" class="page">
+      <div class="page-head">
+        <h2 id="realm-title"></h2>
+        <p id="realm-desc" class="muted"></p>
+      </div>
+      <div id="dungeon-list" class="card-grid"></div>
+    </section>
+
+    <!-- ===== 成长页：角色与加点 ===== -->
+    <section id="page-growth" class="page hidden">
+      <div class="growth-wrap">
+        <div class="panel character-panel">
+          <h3 id="char-name"></h3>
+          <p><span class="label goal">目标</span><span id="char-goal"></span></p>
+          <p><span class="label weak">弱点</span><span id="char-weak"></span></p>
+          <blockquote id="char-monologue"></blockquote>
+        </div>
+        <div class="panel allocate-panel">
+          <h3>境界修行</h3>
+          <div id="realm-display" class="realm-display"></div>
+          <div class="progress-bar"><div id="realm-progress" class="progress-fill"></div></div>
+          <div class="allocate-row">
+            <input id="allocate-amount" type="number" min="1" value="100" placeholder="本源数量">
+            <button id="allocate-btn" class="btn primary">加点</button>
+            <button id="allocate-all-btn" class="btn">全部投入</button>
+          </div>
+          <div id="realm-ladder" class="realm-ladder"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 收集页：盲盒与图鉴 ===== -->
+    <section id="page-collection" class="page hidden">
+      <div class="panel gacha-panel">
+        <h3>界域盲盒</h3>
+        <p class="muted" id="gacha-rates-text"></p>
+        <div class="gacha-btns">
+          <button id="gacha-1" class="btn primary"></button>
+          <button id="gacha-10" class="btn primary"></button>
+        </div>
+        <div id="gacha-result" class="gacha-result"></div>
+      </div>
+      <h3 class="section-title">收集图鉴 <span id="collection-progress" class="muted"></span></h3>
+      <div id="collection-tabs" class="sub-tabs"></div>
+      <div id="collection-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ===== 事件页：网状事件链 ===== -->
+    <section id="page-events" class="page hidden">
+      <p class="muted">事件因果链忠于原著。完成前置事件、集齐所需收集物、达到境界要求后即可完成事件。</p>
+      <div id="event-list" class="event-list"></div>
+    </section>
+
+    <!-- ===== 赛季页：排行榜 / 终章 / 大池子 ===== -->
+    <section id="page-season" class="page hidden">
+      <div class="season-wrap">
+        <div class="panel">
+          <h3>赛季排行榜（第 <span id="season-num"></span> 赛季）</h3>
+          <table class="table" id="leaderboard-table">
+            <thead><tr><th>名次</th><th>玩家</th><th>积分</th><th>境界</th><th>收集</th><th>事件</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>赛季终章结算</h3>
+          <p class="muted">完成终章事件「终章·斗战胜佛」后，可将赛季积分结算为星筹（含 80%~120% 幸运倍率的星筹盲盒）。每赛季限一次。</p>
+          <button id="finale-btn" class="btn primary">终章结算</button>
+          <div id="finale-result" class="finale-result"></div>
+          <hr>
+          <h3>星筹大池子</h3>
+          <p class="muted" id="pool-formula"></p>
+          <div class="allocate-row">
+            <input id="submit-amount" type="number" min="1" value="1" placeholder="星筹数量">
+            <button id="submit-btn" class="btn primary">提交星筹</button>
+          </div>
+          <table class="table" id="pool-table">
+            <thead><tr><th>玩家</th><th>提交星筹</th><th>占比</th><th>预计分红(元)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <hr>
+          <h3>新赛季</h3>
+          <p class="muted">开启新赛季：所有玩家赛季数据重置，本源全额继承（管理操作，会影响全部玩家）。</p>
+          <button id="new-season-btn" class="btn danger">开启新赛季</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 全局消息提示条 -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
