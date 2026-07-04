@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>凡人缉凶录 —— 凡人修仙传界域 · 越国秘境</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶栏：日期 / 账期 / 双货币 -->
+  <header id="topbar">
+    <h1>凡人缉凶录<small>凡人修仙传界域 · 越国秘境</small></h1>
+    <span class="stat" id="top-day"></span>
+    <span class="stat" id="top-debt"></span>
+    <span class="stat" id="top-stones"></span>
+    <span class="stat" id="top-origin"></span>
+  </header>
+
+  <!-- 三栏：角色 | 主区域 | 叙事消息流 -->
+  <div id="layout">
+    <aside class="panel">
+      <h3>散修档案</h3>
+      <div id="player-panel"></div>
+      <div id="break-box"></div>
+    </aside>
+
+    <main class="panel">
+      <div id="main-area"></div>
+    </main>
+
+    <aside class="panel">
+      <h3>见闻录</h3>
+      <div id="feed"></div>
+    </aside>
+  </div>
+
+  <!-- 逻辑层与界面层脚本（顺序不可颠倒：数据 → 逻辑 → 界面） -->
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

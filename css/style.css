@@ -1,0 +1,243 @@
+/* ============================================================
+   style.css —— 《凡人缉凶录》水墨烫金修仙风界面
+   结构：
+     顶栏（日期/账期/货币） + 左栏（角色面板） +
+     中栏（主区域：悬赏板/秘境/斗法/结局） + 右栏（叙事消息流）
+   ============================================================ */
+
+:root {
+  --bg: #12100d;
+  --panel: #1c1813;
+  --panel2: #241f17;
+  --line: #3b3325;
+  --gold: #c9a227;
+  --gold-bright: #e8c85a;
+  --ink: #d8cdb4;
+  --dim: #8d8168;
+  --red: #b8452f;
+  --green: #6f9a54;
+  --blue: #5d8aa8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at 50% -10%, #2a2317 0%, var(--bg) 60%);
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  min-height: 100vh;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--gold);
+  background: linear-gradient(180deg, #241f15, #191510);
+}
+#topbar h1 {
+  font-size: 22px; color: var(--gold-bright); letter-spacing: 4px;
+  margin-right: 12px;
+}
+#topbar h1 small { font-size: 12px; color: var(--dim); letter-spacing: 1px; margin-left: 8px; }
+#topbar .stat { font-size: 14px; color: var(--dim); }
+#topbar .stat b { color: var(--gold-bright); font-size: 16px; }
+
+/* ---------- 三栏布局 ---------- */
+#layout {
+  display: grid;
+  grid-template-columns: 290px 1fr 340px;
+  gap: 14px;
+  padding: 14px 20px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+@media (max-width: 1100px) {
+  #layout { grid-template-columns: 1fr; }
+  #feed { max-height: 260px; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+}
+.panel h3 {
+  color: var(--gold); font-size: 15px; letter-spacing: 2px;
+  border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px;
+}
+
+/* ---------- 角色面板 ---------- */
+.p-name { font-size: 16px; margin-bottom: 10px; }
+.p-name b { color: var(--gold-bright); }
+.weak {
+  margin-left: 8px; font-size: 11px; color: var(--red);
+  border: 1px solid var(--red); border-radius: 3px; padding: 1px 5px;
+  cursor: help;
+}
+.p-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; color: var(--dim); }
+.p-stats { font-size: 13px; color: var(--dim); margin: 10px 0; }
+.p-stats b { color: var(--ink); }
+.p-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+
+.chip {
+  font-size: 12px; padding: 2px 8px; border-radius: 10px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--dim);
+}
+.chip.spell { color: var(--blue); border-color: #33465a; cursor: help; }
+.chip.effect { color: var(--green); border-color: #3c5030; cursor: help; }
+.chip.have { color: var(--green); border-color: #3c5030; }
+.chip.miss { color: var(--dim); }
+
+/* ---------- 血条 ---------- */
+.bar {
+  position: relative; flex: 1; height: 16px;
+  background: #0d0b08; border: 1px solid var(--line); border-radius: 3px;
+  overflow: hidden;
+}
+.bar i { display: block; height: 100%; transition: width .3s; }
+.bar.hp i { background: linear-gradient(90deg, #7c2f1e, #b8452f); }
+.bar.mp i { background: linear-gradient(90deg, #2f4b62, #5d8aa8); }
+.bar.exp i { background: linear-gradient(90deg, #8a6d16, #c9a227); }
+.bar.ehp i { background: linear-gradient(90deg, #5a1f14, #a03322); }
+.bar span {
+  position: absolute; inset: 0; text-align: center; font-size: 11px;
+  line-height: 16px; color: #f1e8d0; text-shadow: 0 1px 2px #000;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-block; margin: 4px 6px 4px 0; padding: 8px 14px;
+  font-family: inherit; font-size: 14px; color: var(--ink);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 4px;
+  cursor: pointer; transition: all .15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-bright); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.gold { border-color: var(--gold); color: var(--gold-bright); }
+.btn.gold:hover:not(:disabled) { background: #2e2718; }
+.btn.danger { border-color: #6e2a1c; color: #d0715c; }
+.btn.big { font-size: 16px; padding: 12px 26px; }
+.btn.block { display: block; width: 100%; text-align: center; }
+.btn small { display: block; font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+/* ---------- 页签 ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.tab {
+  padding: 7px 16px; font-family: inherit; font-size: 14px;
+  background: none; border: 1px solid var(--line); border-radius: 4px 4px 0 0;
+  color: var(--dim); cursor: pointer;
+}
+.tab.on { color: var(--gold-bright); border-color: var(--gold); background: var(--panel2); }
+
+.hint {
+  font-size: 13px; color: var(--dim); line-height: 1.7;
+  padding: 8px 12px; margin-bottom: 12px;
+  border-left: 3px solid var(--gold); background: var(--panel2);
+}
+
+/* ---------- 悬赏板 ---------- */
+.bounty-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.bounty {
+  border: 1px solid var(--line); border-radius: 5px; padding: 12px;
+  background: var(--panel2);
+}
+.bounty.final { border-color: var(--red); box-shadow: 0 0 12px rgba(184, 69, 47, .25); }
+.b-head { display: flex; justify-content: space-between; align-items: baseline; }
+.b-head b { color: var(--gold-bright); font-size: 15px; }
+.b-pay { color: var(--gold); font-size: 14px; }
+.b-meta { font-size: 12px; margin-top: 5px; line-height: 1.6; }
+.dim { color: var(--dim); }
+
+/* ---------- 商铺 ---------- */
+.shop-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 4px; border-bottom: 1px dashed var(--line); font-size: 14px;
+}
+
+/* ---------- 收集图鉴 ---------- */
+.card-sec { margin-bottom: 14px; }
+.sec-title { color: var(--gold); font-size: 14px; margin-bottom: 6px; letter-spacing: 2px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ccard {
+  border: 1px solid var(--line); border-radius: 5px; padding: 9px;
+  background: var(--panel2); font-size: 12px; min-height: 88px;
+}
+.ccard b { display: block; font-size: 14px; margin-bottom: 2px; }
+.ccard i { font-style: normal; font-size: 11px; }
+.ccard p { color: var(--dim); margin-top: 4px; line-height: 1.5; }
+.ccard.r1 b { color: var(--ink); }   .ccard.r1 i { color: var(--dim); }
+.ccard.r2 b { color: var(--blue); }  .ccard.r2 i { color: var(--blue); }
+.ccard.r3 b { color: var(--gold-bright); } .ccard.r3 i { color: var(--gold); }
+.ccard.r3:not(.locked) { border-color: var(--gold); }
+.ccard.locked { opacity: .45; }
+
+/* ---------- 原著事件 ---------- */
+.ev-row {
+  border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px;
+  margin-bottom: 8px; background: var(--panel2); font-size: 13px; line-height: 1.7;
+}
+.ev-row.done { border-color: #3c5030; }
+.ev-row b { color: var(--gold-bright); }
+.ev-fx { color: var(--green); font-size: 12px; margin-top: 3px; }
+
+/* ---------- 秘境 ---------- */
+.hunt-head { font-size: 16px; line-height: 1.8; margin-bottom: 12px; }
+.hunt-head b { color: var(--gold-bright); }
+.hunt-actions { margin-bottom: 10px; }
+.found-box {
+  border: 1px solid var(--gold); border-radius: 5px; padding: 14px;
+  margin-bottom: 12px; background: #262012; font-size: 14px; line-height: 2;
+}
+.loc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px; margin: 10px 0 14px;
+}
+.loc {
+  font-family: inherit; padding: 14px 10px; text-align: center;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 5px;
+  color: var(--ink); cursor: pointer; transition: all .15s;
+}
+.loc:hover { border-color: var(--gold); }
+.loc b { display: block; font-size: 14px; margin-bottom: 4px; }
+.loc i { font-style: normal; font-size: 11px; color: var(--dim); }
+
+/* ---------- 斗法 ---------- */
+.combat-box {
+  border: 1px solid var(--red); border-radius: 6px; padding: 16px;
+  background: #221410; margin-bottom: 14px;
+}
+.combat-box .enemy b { color: #e07a5f; font-size: 17px; }
+.combat-box .bar { margin-top: 8px; }
+.vs { text-align: center; color: var(--dim); font-size: 12px; margin-top: 10px; letter-spacing: 3px; }
+.combat-actions { margin-bottom: 6px; }
+.spell-btn { border-color: #33465a; color: #9cc0da; }
+
+/* ---------- 结局 ---------- */
+.end-box {
+  text-align: center; padding: 46px 20px;
+  border: 2px solid var(--gold); border-radius: 8px; background: var(--panel2);
+}
+.end-box.bad { border-color: var(--red); }
+.end-box h2 { color: var(--gold-bright); font-size: 26px; letter-spacing: 6px; margin-bottom: 18px; }
+.end-box.bad h2 { color: #e07a5f; }
+.end-stats { color: var(--dim); font-size: 14px; line-height: 2; margin-bottom: 22px; }
+
+/* ---------- 消息流 ---------- */
+#feed {
+  overflow-y: auto; max-height: calc(100vh - 130px);
+  display: flex; flex-direction: column; gap: 6px;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.msg {
+  font-size: 13px; line-height: 1.7; padding: 7px 10px;
+  border-left: 3px solid var(--line); background: var(--panel2); border-radius: 0 4px 4px 0;
+}
+.msg .d { color: var(--dim); font-size: 11px; margin-right: 8px; }
+.msg.good { border-left-color: var(--green); }
+.msg.bad { border-left-color: var(--red); }
+.msg.event { border-left-color: var(--gold); background: #262012; }
+.msg.monologue { border-left-color: #5d8aa8; font-style: italic; color: #b9c6ce; }
+.msg.dim { color: var(--dim); }
